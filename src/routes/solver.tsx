@@ -10,6 +10,11 @@ import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Slider } from "@/components/ui/slider";
 
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import remarkGfm from "remark-gfm";
+import "katex/dist/katex.min.css";
+
 export const Route = createFileRoute("/solver")({
   head: () => ({ meta: [{ title: "AI Problem Solver — Probabilis" }] }),
   component: SolverPage,
@@ -127,7 +132,12 @@ function SolverPage() {
                   const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
                   return (
                     <div key={m.id} className="prose prose-sm max-w-none text-foreground prose-headings:font-display prose-code:rounded prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:text-foreground">
-                      <ReactMarkdown>{text}</ReactMarkdown>
+                      <ReactMarkdown 
+                        remarkPlugins={[remarkMath, remarkGfm]}
+                        rehypePlugins={[rehypeKatex]}
+                      >
+                        {text}
+                      </ReactMarkdown>
                     </div>
                   );
                 })}

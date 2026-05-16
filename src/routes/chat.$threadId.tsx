@@ -10,6 +10,11 @@ import { Button } from "@/components/ui/button";
 import { getThreadMessages } from "@/lib/chat.functions";
 import { supabase } from "@/integrations/supabase/client";
 
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import remarkGfm from "remark-gfm";
+import "katex/dist/katex.min.css";
+
 export const Route = createFileRoute("/chat/$threadId")({ component: ChatThread });
 
 function ChatThread() {
@@ -80,7 +85,12 @@ function ChatPane({ threadId, initial, title }: { threadId: string; initial: UIM
             }
             return (
               <div key={m.id} className="prose prose-sm max-w-none text-foreground prose-headings:font-display prose-code:rounded prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:text-foreground">
-                <ReactMarkdown>{text}</ReactMarkdown>
+                <ReactMarkdown
+                  remarkPlugins={[remarkMath, remarkGfm]}
+                  rehypePlugins={[rehypeKatex]}
+                >
+                  {text}
+                </ReactMarkdown>
               </div>
             );
           })}
