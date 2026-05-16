@@ -4,6 +4,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
+import { exportToCsv } from "@/lib/utils";
 
 export const Route = createFileRoute("/simulators/dice")({ component: DiceSim });
 
@@ -80,24 +81,39 @@ function DiceSim() {
           {running ? `Rolling... (${completedTrials}/${trials})` : "Roll"}
         </Button>
         {counts && (
-          <table className="mt-6 w-full text-sm">
-            <thead className="text-left text-xs uppercase text-muted-foreground">
-              <tr><th>Face</th><th>Count</th><th>Experimental</th><th>Theoretical</th></tr>
-            </thead>
-            <tbody>
-              {counts.map((c, i) => {
-                const experimentalP = completedTrials > 0 ? (c / completedTrials) : 0;
-                return (
-                  <tr key={i} className="border-t">
-                    <td className="py-2 font-mono">{i + 1}</td>
-                    <td>{c}</td>
-                    <td>{experimentalP.toFixed(4)}</td>
-                    <td>0.1667</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="mt-6">
+            <table className="w-full text-sm">
+              <thead className="text-left text-xs uppercase text-muted-foreground">
+                <tr><th>Face</th><th>Count</th><th>Experimental</th><th>Theoretical</th></tr>
+              </thead>
+              <tbody>
+                {counts.map((c, i) => {
+                  const experimentalP = completedTrials > 0 ? (c / completedTrials) : 0;
+                  return (
+                    <tr key={i} className="border-t">
+                      <td className="py-2 font-mono">{i + 1}</td>
+                      <td>{c}</td>
+                      <td>{experimentalP.toFixed(4)}</td>
+                      <td>0.1667</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <Button 
+              variant="outline" 
+              className="mt-4 w-full"
+              onClick={() => {
+                const rows = counts.map((c, i) => {
+                  const expP = completedTrials > 0 ? (c / completedTrials) : 0;
+                  return [i + 1, c, expP.toFixed(4), "0.1667"];
+                });
+                exportToCsv("dice-roll-results.csv", ["Face", "Count", "Experimental P", "Theoretical P"], rows);
+              }}
+            >
+              Export to Excel (CSV)
+            </Button>
+          </div>
         )}
       </Card>
       <Card className="p-6">

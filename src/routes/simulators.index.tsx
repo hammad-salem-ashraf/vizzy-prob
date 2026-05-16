@@ -4,6 +4,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
+import { exportToCsv } from "@/lib/utils";
 
 export const Route = createFileRoute("/simulators/")({
   component: CoinSim,
@@ -142,6 +143,20 @@ function CoinSim() {
                 })}
               </tbody>
             </table>
+            <Button 
+              variant="outline" 
+              className="mt-4 w-full"
+              onClick={() => {
+                const rows = results.map((c, i) => {
+                  const expP = completedTrials > 0 ? (c / completedTrials) : 0;
+                  const theoP = combinations(coinsPerToss, i) * Math.pow(0.5, coinsPerToss);
+                  return [`${i} Heads`, c, expP.toFixed(4), theoP.toFixed(4)];
+                });
+                exportToCsv("coin-toss-results.csv", ["Outcome", "Count", "Experimental P", "Theoretical P"], rows);
+              }}
+            >
+              Export to Excel (CSV)
+            </Button>
           </div>
         )}
       </Card>

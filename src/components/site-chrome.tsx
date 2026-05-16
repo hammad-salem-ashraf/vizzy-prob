@@ -10,6 +10,7 @@ const links = [
   { to: "/comparison", label: "Comparison" },
   { to: "/quiz", label: "Quiz" },
   { to: "/resources", label: "Python & Excel" },
+  { to: "/solver", label: "Solver" },
 ];
 
 export function Navbar() {

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { exportToCsv } from "@/lib/utils";
 
 export const Route = createFileRoute("/simulators/conditional")({ component: CondSim });
 
@@ -118,6 +119,25 @@ function CondSim() {
             <Row label="Theoretical P(A | B)" value={theoreticalProb} />
           </tbody>
         </table>
+        <Button 
+          variant="outline" 
+          className="mt-4 w-full"
+          onClick={() => {
+            const rows = [
+              ["Total trials", trials],
+              [`A: ${condA.label}`, a],
+              [`B: ${condB.label}`, b],
+              ["A ∩ B", ab],
+              ["Experimental P(A)", trials ? (a / trials).toFixed(4) : "—"],
+              ["Experimental P(B)", trials ? (b / trials).toFixed(4) : "—"],
+              ["Experimental P(A | B)", expCond !== null ? expCond.toFixed(4) : "—"],
+              ["Theoretical P(A | B)", theoreticalProb]
+            ];
+            exportToCsv("conditional-probability-results.csv", ["Metric", "Value"], rows);
+          }}
+        >
+          Export to Excel (CSV)
+        </Button>
       </Card>
     </div>
   );
