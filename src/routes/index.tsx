@@ -154,11 +154,13 @@ function Home() {
 
 const CONCEPTS = [
   { icon: LineChart, title: "Assessing Probabilities", body: "From classical to empirical to subjective definitions of probability and when each applies." },
-  { icon: Coins, title: "Organizing Events", body: "Sample spaces, set operations, mutually exclusive vs. exhaustive events, Venn diagrams." },
+  { icon: Coins, title: "Organizing Events", body: "Sample spaces, set operations, Venn diagrams, and defining probability of events." },
   { icon: Dice5, title: "Independent & Dependent Events", body: "Multiplication rule, with/without replacement, and the subtle role of independence." },
+  { icon: Atom, title: "MECE Events", body: "Mutually Exclusive and Collectively Exhaustive events, where probabilities sum perfectly to 1." },
   { icon: ChartPie, title: "Conditional Probability", body: "P(A | B), Bayes' theorem, tree diagrams and tables for filtering events." },
-  { icon: Atom, title: "Probability of Events", body: "Addition rule, complements, unions and intersections — the algebra of uncertainty." },
-  { icon: Sparkles, title: "Experimental vs Theoretical Probability", body: "Law of large numbers, Monte Carlo simulation, and how experimental results approach theoretical values." },
+  { icon: Sparkles, title: "Probability Distributions", body: "Discrete and continuous random variables, PMFs, PDFs, and expected value." },
+  { icon: Sheet, title: "Distribution Tables", body: "How to read discrete probability tables, Z-tables, and cumulative distribution functions." },
+  { icon: LineChart, title: "Experimental vs Theoretical", body: "Law of large numbers, Monte Carlo simulation, and how experimental results approach theoretical values." },
 ];
 
 function Method({ icon: Icon, title, body }: { icon: typeof Atom; title: string; body: string }) {
