@@ -9,38 +9,253 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TheoryRouteImport } from './routes/theory'
+import { Route as SimulatorsRouteImport } from './routes/simulators'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ComparisonRouteImport } from './routes/comparison'
+import { Route as ChatRouteImport } from './routes/chat'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SimulatorsIndexRouteImport } from './routes/simulators.index'
+import { Route as SimulatorsDiceRouteImport } from './routes/simulators.dice'
+import { Route as SimulatorsConditionalRouteImport } from './routes/simulators.conditional'
+import { Route as SimulatorsCardsRouteImport } from './routes/simulators.cards'
+import { Route as ChatThreadIdRouteImport } from './routes/chat.$threadId'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 
+const TheoryRoute = TheoryRouteImport.update({
+  id: '/theory',
+  path: '/theory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulatorsRoute = SimulatorsRouteImport.update({
+  id: '/simulators',
+  path: '/simulators',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComparisonRoute = ComparisonRouteImport.update({
+  id: '/comparison',
+  path: '/comparison',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SimulatorsIndexRoute = SimulatorsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SimulatorsRoute,
+} as any)
+const SimulatorsDiceRoute = SimulatorsDiceRouteImport.update({
+  id: '/dice',
+  path: '/dice',
+  getParentRoute: () => SimulatorsRoute,
+} as any)
+const SimulatorsConditionalRoute = SimulatorsConditionalRouteImport.update({
+  id: '/conditional',
+  path: '/conditional',
+  getParentRoute: () => SimulatorsRoute,
+} as any)
+const SimulatorsCardsRoute = SimulatorsCardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
+  getParentRoute: () => SimulatorsRoute,
+} as any)
+const ChatThreadIdRoute = ChatThreadIdRouteImport.update({
+  id: '/$threadId',
+  path: '/$threadId',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chat': typeof ChatRouteWithChildren
+  '/comparison': typeof ComparisonRoute
+  '/login': typeof LoginRoute
+  '/quiz': typeof QuizRoute
+  '/resources': typeof ResourcesRoute
+  '/simulators': typeof SimulatorsRouteWithChildren
+  '/theory': typeof TheoryRoute
+  '/api/chat': typeof ApiChatRoute
+  '/chat/$threadId': typeof ChatThreadIdRoute
+  '/simulators/cards': typeof SimulatorsCardsRoute
+  '/simulators/conditional': typeof SimulatorsConditionalRoute
+  '/simulators/dice': typeof SimulatorsDiceRoute
+  '/simulators/': typeof SimulatorsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/chat': typeof ChatRouteWithChildren
+  '/comparison': typeof ComparisonRoute
+  '/login': typeof LoginRoute
+  '/quiz': typeof QuizRoute
+  '/resources': typeof ResourcesRoute
+  '/theory': typeof TheoryRoute
+  '/api/chat': typeof ApiChatRoute
+  '/chat/$threadId': typeof ChatThreadIdRoute
+  '/simulators/cards': typeof SimulatorsCardsRoute
+  '/simulators/conditional': typeof SimulatorsConditionalRoute
+  '/simulators/dice': typeof SimulatorsDiceRoute
+  '/simulators': typeof SimulatorsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/chat': typeof ChatRouteWithChildren
+  '/comparison': typeof ComparisonRoute
+  '/login': typeof LoginRoute
+  '/quiz': typeof QuizRoute
+  '/resources': typeof ResourcesRoute
+  '/simulators': typeof SimulatorsRouteWithChildren
+  '/theory': typeof TheoryRoute
+  '/api/chat': typeof ApiChatRoute
+  '/chat/$threadId': typeof ChatThreadIdRoute
+  '/simulators/cards': typeof SimulatorsCardsRoute
+  '/simulators/conditional': typeof SimulatorsConditionalRoute
+  '/simulators/dice': typeof SimulatorsDiceRoute
+  '/simulators/': typeof SimulatorsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/chat'
+    | '/comparison'
+    | '/login'
+    | '/quiz'
+    | '/resources'
+    | '/simulators'
+    | '/theory'
+    | '/api/chat'
+    | '/chat/$threadId'
+    | '/simulators/cards'
+    | '/simulators/conditional'
+    | '/simulators/dice'
+    | '/simulators/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/chat'
+    | '/comparison'
+    | '/login'
+    | '/quiz'
+    | '/resources'
+    | '/theory'
+    | '/api/chat'
+    | '/chat/$threadId'
+    | '/simulators/cards'
+    | '/simulators/conditional'
+    | '/simulators/dice'
+    | '/simulators'
+  id:
+    | '__root__'
+    | '/'
+    | '/chat'
+    | '/comparison'
+    | '/login'
+    | '/quiz'
+    | '/resources'
+    | '/simulators'
+    | '/theory'
+    | '/api/chat'
+    | '/chat/$threadId'
+    | '/simulators/cards'
+    | '/simulators/conditional'
+    | '/simulators/dice'
+    | '/simulators/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChatRoute: typeof ChatRouteWithChildren
+  ComparisonRoute: typeof ComparisonRoute
+  LoginRoute: typeof LoginRoute
+  QuizRoute: typeof QuizRoute
+  ResourcesRoute: typeof ResourcesRoute
+  SimulatorsRoute: typeof SimulatorsRouteWithChildren
+  TheoryRoute: typeof TheoryRoute
+  ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/theory': {
+      id: '/theory'
+      path: '/theory'
+      fullPath: '/theory'
+      preLoaderRoute: typeof TheoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulators': {
+      id: '/simulators'
+      path: '/simulators'
+      fullPath: '/simulators'
+      preLoaderRoute: typeof SimulatorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparison': {
+      id: '/comparison'
+      path: '/comparison'
+      fullPath: '/comparison'
+      preLoaderRoute: typeof ComparisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +263,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/simulators/': {
+      id: '/simulators/'
+      path: '/'
+      fullPath: '/simulators/'
+      preLoaderRoute: typeof SimulatorsIndexRouteImport
+      parentRoute: typeof SimulatorsRoute
+    }
+    '/simulators/dice': {
+      id: '/simulators/dice'
+      path: '/dice'
+      fullPath: '/simulators/dice'
+      preLoaderRoute: typeof SimulatorsDiceRouteImport
+      parentRoute: typeof SimulatorsRoute
+    }
+    '/simulators/conditional': {
+      id: '/simulators/conditional'
+      path: '/conditional'
+      fullPath: '/simulators/conditional'
+      preLoaderRoute: typeof SimulatorsConditionalRouteImport
+      parentRoute: typeof SimulatorsRoute
+    }
+    '/simulators/cards': {
+      id: '/simulators/cards'
+      path: '/cards'
+      fullPath: '/simulators/cards'
+      preLoaderRoute: typeof SimulatorsCardsRouteImport
+      parentRoute: typeof SimulatorsRoute
+    }
+    '/chat/$threadId': {
+      id: '/chat/$threadId'
+      path: '/$threadId'
+      fullPath: '/chat/$threadId'
+      preLoaderRoute: typeof ChatThreadIdRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface ChatRouteChildren {
+  ChatThreadIdRoute: typeof ChatThreadIdRoute
+}
+
+const ChatRouteChildren: ChatRouteChildren = {
+  ChatThreadIdRoute: ChatThreadIdRoute,
+}
+
+const ChatRouteWithChildren = ChatRoute._addFileChildren(ChatRouteChildren)
+
+interface SimulatorsRouteChildren {
+  SimulatorsCardsRoute: typeof SimulatorsCardsRoute
+  SimulatorsConditionalRoute: typeof SimulatorsConditionalRoute
+  SimulatorsDiceRoute: typeof SimulatorsDiceRoute
+  SimulatorsIndexRoute: typeof SimulatorsIndexRoute
+}
+
+const SimulatorsRouteChildren: SimulatorsRouteChildren = {
+  SimulatorsCardsRoute: SimulatorsCardsRoute,
+  SimulatorsConditionalRoute: SimulatorsConditionalRoute,
+  SimulatorsDiceRoute: SimulatorsDiceRoute,
+  SimulatorsIndexRoute: SimulatorsIndexRoute,
+}
+
+const SimulatorsRouteWithChildren = SimulatorsRoute._addFileChildren(
+  SimulatorsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChatRoute: ChatRouteWithChildren,
+  ComparisonRoute: ComparisonRoute,
+  LoginRoute: LoginRoute,
+  QuizRoute: QuizRoute,
+  ResourcesRoute: ResourcesRoute,
+  SimulatorsRoute: SimulatorsRouteWithChildren,
+  TheoryRoute: TheoryRoute,
+  ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
