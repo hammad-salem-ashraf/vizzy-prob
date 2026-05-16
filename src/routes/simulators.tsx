@@ -11,12 +11,12 @@ export const Route = createFileRoute("/simulators")({
   component: SimsLayout,
 });
 
-const TABS = [
+const TABS: Array<{ to: string; label: string; icon: typeof Coins; exact?: boolean }> = [
   { to: "/simulators", label: "Coin", icon: Coins, exact: true },
   { to: "/simulators/dice", label: "Dice", icon: Dice5 },
   { to: "/simulators/cards", label: "Cards", icon: Spade },
   { to: "/simulators/conditional", label: "Conditional", icon: GitBranch },
-] as const;
+];
 
 function SimsLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
