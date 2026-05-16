@@ -13,14 +13,14 @@ export const Route = createFileRoute("/theory")({
 
 const SECTIONS = [
   {
-    title: "1. Assessing Probability",
+    title: "1. Assessing Probabilities",
     body: "Probability quantifies uncertainty on a scale from 0 (impossible) to 1 (certain).",
     formula: "P(E) = \\dfrac{\\text{Number of favorable outcomes}}{\\text{Total number of outcomes}}",
     example: "A die has 6 outcomes. P(rolling a 4) = 1/6 ≈ 0.1667.",
   },
   {
-    title: "2. Organizing Events",
-    body: "Events live in a sample space S. Use unions (∪), intersections (∩) and complements (Aᶜ).",
+    title: "2. Probability of Events",
+    body: "Events live in a sample space S. Use unions (∪), intersections (∩) and complements (Aᶜ) to determine probability.",
     formula: "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
     example: "Drawing a King or a Heart from a deck: 4/52 + 13/52 − 1/52 = 16/52 ≈ 0.308.",
   },
@@ -43,7 +43,13 @@ const SECTIONS = [
     example: "Given a card is red, probability it is a heart: (13/52)/(26/52) = 1/2.",
   },
   {
-    title: "6. Bayes' Theorem",
+    title: "6. Experimental vs Theoretical Probability",
+    body: "Theoretical probability is expected based on math; experimental is observed via trials. Law of Large Numbers connects them.",
+    formula: "P_{exp}(E) = \\dfrac{\\text{Number of times event occurred}}{\\text{Total number of trials}}",
+    example: "Tossing a coin 1000 times yielded 503 heads. Experimental P = 0.503. Theoretical P = 0.5.",
+  },
+  {
+    title: "7. Bayes' Theorem",
     body: "Reverses the conditional — given the effect, infer the cause.",
     formula: "P(A \\mid B) = \\dfrac{P(B \\mid A)\\,P(A)}{P(B)}",
     example: "Used everywhere from medical testing to spam filters.",

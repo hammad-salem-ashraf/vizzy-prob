@@ -158,7 +158,7 @@ const CONCEPTS = [
   { icon: Dice5, title: "Independent & Dependent Events", body: "Multiplication rule, with/without replacement, and the subtle role of independence." },
   { icon: ChartPie, title: "Conditional Probability", body: "P(A | B), Bayes' theorem, tree diagrams and tables for filtering events." },
   { icon: Atom, title: "Probability of Events", body: "Addition rule, complements, unions and intersections — the algebra of uncertainty." },
-  { icon: Sparkles, title: "Monte Carlo Simulation", body: "Approximate hard problems by repeated random sampling — the bridge between theory and code." },
+  { icon: Sparkles, title: "Experimental vs Theoretical Probability", body: "Law of large numbers, Monte Carlo simulation, and how experimental results approach theoretical values." },
 ];
 
 function Method({ icon: Icon, title, body }: { icon: typeof Atom; title: string; body: string }) {
