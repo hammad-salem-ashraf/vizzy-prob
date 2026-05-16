@@ -86,6 +86,6 @@ export const getThreadMessages = createServerFn({ method: "POST" })
       .order("created_at", { ascending: true });
     if (error) throw new Error(error.message);
 
-    const messages = (rows ?? []).map((r) => r.message as unknown as UIMessage);
-    return { thread, messages };
+    const messages = (rows ?? []).map((r) => r.message);
+    return { thread, messages: messages as unknown as Array<Record<string, unknown>> };
   });
