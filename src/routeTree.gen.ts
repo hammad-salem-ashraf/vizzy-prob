@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TheoryRouteImport } from './routes/theory'
+import { Route as SolverRouteImport } from './routes/solver'
 import { Route as SimulatorsRouteImport } from './routes/simulators'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as QuizRouteImport } from './routes/quiz'
@@ -22,11 +23,17 @@ import { Route as SimulatorsDiceRouteImport } from './routes/simulators.dice'
 import { Route as SimulatorsConditionalRouteImport } from './routes/simulators.conditional'
 import { Route as SimulatorsCardsRouteImport } from './routes/simulators.cards'
 import { Route as ChatThreadIdRouteImport } from './routes/chat.$threadId'
+import { Route as ApiSolveRouteImport } from './routes/api/solve'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 
 const TheoryRoute = TheoryRouteImport.update({
   id: '/theory',
   path: '/theory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolverRoute = SolverRouteImport.update({
+  id: '/solver',
+  path: '/solver',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SimulatorsRoute = SimulatorsRouteImport.update({
@@ -89,6 +96,11 @@ const ChatThreadIdRoute = ChatThreadIdRouteImport.update({
   path: '/$threadId',
   getParentRoute: () => ChatRoute,
 } as any)
+const ApiSolveRoute = ApiSolveRouteImport.update({
+  id: '/api/solve',
+  path: '/api/solve',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -103,8 +115,10 @@ export interface FileRoutesByFullPath {
   '/quiz': typeof QuizRoute
   '/resources': typeof ResourcesRoute
   '/simulators': typeof SimulatorsRouteWithChildren
+  '/solver': typeof SolverRoute
   '/theory': typeof TheoryRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/solve': typeof ApiSolveRoute
   '/chat/$threadId': typeof ChatThreadIdRoute
   '/simulators/cards': typeof SimulatorsCardsRoute
   '/simulators/conditional': typeof SimulatorsConditionalRoute
@@ -118,8 +132,10 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/quiz': typeof QuizRoute
   '/resources': typeof ResourcesRoute
+  '/solver': typeof SolverRoute
   '/theory': typeof TheoryRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/solve': typeof ApiSolveRoute
   '/chat/$threadId': typeof ChatThreadIdRoute
   '/simulators/cards': typeof SimulatorsCardsRoute
   '/simulators/conditional': typeof SimulatorsConditionalRoute
@@ -135,8 +151,10 @@ export interface FileRoutesById {
   '/quiz': typeof QuizRoute
   '/resources': typeof ResourcesRoute
   '/simulators': typeof SimulatorsRouteWithChildren
+  '/solver': typeof SolverRoute
   '/theory': typeof TheoryRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/solve': typeof ApiSolveRoute
   '/chat/$threadId': typeof ChatThreadIdRoute
   '/simulators/cards': typeof SimulatorsCardsRoute
   '/simulators/conditional': typeof SimulatorsConditionalRoute
@@ -153,8 +171,10 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/resources'
     | '/simulators'
+    | '/solver'
     | '/theory'
     | '/api/chat'
+    | '/api/solve'
     | '/chat/$threadId'
     | '/simulators/cards'
     | '/simulators/conditional'
@@ -168,8 +188,10 @@ export interface FileRouteTypes {
     | '/login'
     | '/quiz'
     | '/resources'
+    | '/solver'
     | '/theory'
     | '/api/chat'
+    | '/api/solve'
     | '/chat/$threadId'
     | '/simulators/cards'
     | '/simulators/conditional'
@@ -184,8 +206,10 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/resources'
     | '/simulators'
+    | '/solver'
     | '/theory'
     | '/api/chat'
+    | '/api/solve'
     | '/chat/$threadId'
     | '/simulators/cards'
     | '/simulators/conditional'
@@ -201,8 +225,10 @@ export interface RootRouteChildren {
   QuizRoute: typeof QuizRoute
   ResourcesRoute: typeof ResourcesRoute
   SimulatorsRoute: typeof SimulatorsRouteWithChildren
+  SolverRoute: typeof SolverRoute
   TheoryRoute: typeof TheoryRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiSolveRoute: typeof ApiSolveRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +238,13 @@ declare module '@tanstack/react-router' {
       path: '/theory'
       fullPath: '/theory'
       preLoaderRoute: typeof TheoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solver': {
+      id: '/solver'
+      path: '/solver'
+      fullPath: '/solver'
+      preLoaderRoute: typeof SolverRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/simulators': {
@@ -298,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatThreadIdRouteImport
       parentRoute: typeof ChatRoute
     }
+    '/api/solve': {
+      id: '/api/solve'
+      path: '/api/solve'
+      fullPath: '/api/solve'
+      preLoaderRoute: typeof ApiSolveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -344,9 +384,21 @@ const rootRouteChildren: RootRouteChildren = {
   QuizRoute: QuizRoute,
   ResourcesRoute: ResourcesRoute,
   SimulatorsRoute: SimulatorsRouteWithChildren,
+  SolverRoute: SolverRoute,
   TheoryRoute: TheoryRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiSolveRoute: ApiSolveRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
